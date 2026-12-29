@@ -24,9 +24,7 @@ a:hover { color: #24719b; }
 .page-shell { width: min(1420px, 100%); min-height: 100vh; margin: auto; display: grid; grid-template-columns: 258px minmax(0, 1fr); background: var(--paper); }
 .sidebar { position: sticky; top: 0; align-self: start; height: 100vh; padding: 38px 25px 24px 30px; border-right: 1px solid #d5dfe5; background: #fff; display: flex; flex-direction: column; }
 .sidebar-profile { padding: 1px 0 25px; border-bottom: 1px solid var(--line); }
-.monogram { width: 44px; height: 44px; margin-bottom: 15px; border: 1px solid #aac0ce; border-radius: 50%; display: grid; place-items: center; color: var(--blue-deep); font: 700 16px var(--serif); text-decoration: none; letter-spacing: -.08em; }
-.monogram span { color: #6c8899; }
-.sidebar-name { margin: 0 0 8px; font: 600 24px/1.12 var(--serif); letter-spacing: -.02em; }
+.sidebar-name { display: block; margin: 0 0 8px; color: #263c4f; font: 600 22px/1.12 var(--serif); letter-spacing: -.025em; text-decoration: none; }
 .sidebar-role { margin: 0 0 4px; color: var(--quiet); font-size: 9px; font-weight: 700; letter-spacing: .09em; }
 .institution-link { font-size: 12px; font-weight: 600; }
 .section-nav { padding-top: 22px; }
@@ -70,18 +68,16 @@ h1 { margin: 0 0 9px; color: #1e3448; font: 600 clamp(36px, 5vw, 53px)/1.08 var(
 .card-keywords { margin-top: 15px; color: #55758a; font-size: 8px; font-weight: 700; letter-spacing: .08em; }
 .card-keywords i { padding-inline: 4px; color: #b39a6c; font-style: normal; }
 .thesis-card { margin-top: 14px; padding: 20px; border: 1px solid #dce4e8; background: #fff; }
+.thesis-card-featured { border-color: #c6d7e1; border-top: 3px solid var(--blue); background: #fbfcfd; }
 .thesis-heading { display: flex; align-items: start; justify-content: space-between; gap: 14px; }
 .thesis-heading h3 { margin-bottom: 8px; }
 .thesis-chip { padding: 4px 9px; border: 1px solid #cbd9e1; color: #42647b; font-size: 9px; font-weight: 700; letter-spacing: .1em; }
-.method-figure { margin: 17px 0 0; padding: 11px 10px 5px; border: 1px solid #e4eaee; background: #fbfcfd; }
-.method-figure img { display: block; width: 100%; height: auto; }
-.method-figure figcaption { padding: 5px 4px 3px; color: #657681; font-size: 10px; text-align: center; }
-.method-list { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 14px; border: 1px solid #e1e7eb; }
-.method-list div { min-height: 64px; padding: 9px 10px; display: flex; flex-direction: column; border-right: 1px solid #e1e7eb; }
-.method-list div:last-child { border: 0; }
-.method-list span { color: #8096a3; font: 600 10px var(--serif); }
-.method-list strong { color: #354f62; font: 600 12px var(--serif); }
-.method-list small { color: #6a7a84; font-size: 9px; }
+.thesis-gallery { display: grid; gap: 11px; margin-top: 17px; }
+.bsc-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.msc-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.thesis-gallery figure { min-width: 0; margin: 0; border: 1px solid #e1e7eb; background: #fff; }
+.thesis-gallery img { display: block; width: 100%; height: 175px; object-fit: contain; background: #f7f8f9; }
+.thesis-gallery figcaption { padding: 7px 9px; color: #5c6e7a; font-size: 10px; line-height: 1.45; }
 .publication-list { border-top: 1px solid var(--line); }
 .publication-item { display: grid; grid-template-columns: 135px minmax(0, 1fr); gap: 22px; padding: 17px 4px; border-bottom: 1px solid var(--line); }
 .pub-meta { display: flex; flex-direction: column; gap: 3px; color: #628097; font-size: 10px; font-weight: 700; }
@@ -90,7 +86,7 @@ h1 { margin: 0 0 9px; color: #1e3448; font: 600 clamp(36px, 5vw, 53px)/1.08 var(
 .pub-content p { margin: 0 0 6px; color: #536472; font-size: 11px; line-height: 1.65; }
 .pub-content a { font-size: 10px; font-weight: 700; }
 .pub-content a span { color: #a58450; }
-.quartile-note { margin: 12px 2px 0; color: #72808a; font-size: 10px; }
+.quartile-label { margin: 5px 0 7px !important; color: #45677c !important; font-size: 10px !important; font-weight: 600; }
 .skills-table { border-top: 1px solid var(--line); }
 .skill-row { display: grid; grid-template-columns: 165px minmax(0, 1fr); gap: 24px; padding: 13px 3px; border-bottom: 1px solid var(--line); }
 .skill-row h3 { margin: 0; color: #395469; font: 600 15px/1.5 var(--serif); }
@@ -114,12 +110,10 @@ h1 { margin: 0 0 9px; color: #1e3448; font: 600 clamp(36px, 5vw, 53px)/1.08 var(
   html { scroll-padding-top: 16px; }
   .page-shell { display: block; }
   .sidebar { position: relative; height: auto; padding: 17px 19px 0; border-right: 0; border-bottom: 1px solid var(--line); }
-  .sidebar-profile { display: grid; grid-template-columns: 42px 1fr; column-gap: 11px; align-items: center; padding: 0 0 13px; }
-  .monogram { grid-row: 1 / span 3; width: 38px; height: 38px; margin: 0; }
-  .sidebar-name { margin: 0; font-size: 17px; line-height: 1.15; }
-  .sidebar-name br { display: none; }
+  .sidebar-profile { display: grid; grid-template-columns: 1fr; align-items: center; padding: 0 0 13px; }
+  .sidebar-name { margin: 0; font-size: 18px; line-height: 1.15; }
   .sidebar-role { margin: 2px 0 0; font-size: 8px; }
-  .institution-link { grid-column: 2; font-size: 10px; line-height: 1.3; }
+  .institution-link { grid-column: 1 / -1; font-size: 10px; line-height: 1.3; }
   .section-nav { display: flex; align-items: center; gap: 3px; overflow-x: auto; padding: 8px 0 10px; scrollbar-width: thin; }
   .nav-label, .sidebar-foot { display: none; }
   .section-nav a { flex: 0 0 auto; margin: 0; padding: 6px 8px; font-size: 10px; white-space: nowrap; }
@@ -138,11 +132,8 @@ h1 { margin: 0 0 9px; color: #1e3448; font: 600 clamp(36px, 5vw, 53px)/1.08 var(
   .detail-grid { gap: 12px 20px; }
   .research-grid { grid-template-columns: 1fr; }
   .thesis-card { padding: 15px; }
-  .method-figure { padding: 6px 3px 4px; }
-  .method-figure figcaption { font-size: 9px; }
-  .method-list { grid-template-columns: repeat(2, 1fr); }
-  .method-list div:nth-child(2) { border-right: 0; }
-  .method-list div:nth-child(-n+2) { border-bottom: 1px solid #e1e7eb; }
+  .bsc-gallery, .msc-gallery { grid-template-columns: 1fr; }
+  .thesis-gallery img { height: auto; max-height: 260px; }
   .publication-item { grid-template-columns: 1fr; gap: 6px; padding: 15px 2px; }
   .pub-meta { flex-direction: row; gap: 9px; align-items: baseline; }
   .pub-content h3 { font-size: 17px; }
